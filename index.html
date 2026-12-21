@@ -1,0 +1,1403 @@
+(Gấu Trắng)
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sổ tay Công thức & Tính giá Cost làm bánh</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      margin: 0;
+      padding: 20px 14px;
+      background-color: #f4ede4;
+      background-image: radial-gradient(#dfd3c3 1px, transparent 1px);
+      background-size: 18px 18px;
+      color: #3a2618;
+    }
+    .app {
+      max-width: 860px;
+      margin: 0 auto;
+      background: #fffdf9;
+      border: 1px solid #e2d5c3;
+    
+      border-radius: 18px;
+      padding: 22px 20px;
+      box-shadow: 0 10px 28px rgba(74, 44, 24, 0.08);
+    }
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+      border-bottom: 2px dashed #e2d5c3;
+      padding-bottom: 12px;
+    }
+    .tab-btn {
+      background: #f5ece0;
+      color: #5c3d28;
+      border: 1px solid #dccbb5;
+      border-radius: 999px;
+      font-weight: 600;
+      padding: 9px 18px;
+    }
+    .tab-btn.active {
+      background: #8c4a27;
+      color: #fffdf9;
+      border-color: #8c4a27;
+    }
+    .page { display: none; }
+    .page.active { display: block; }
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 22px;
+      color: #5c2d16;
+      margin: 0 0 14px;
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+    input, select, button, textarea {
+      font-family: inherit;
+      font-size: 14px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid #d8c7b2;
+      background: #fff;
+      color: #3a2618;
+    }
+    input[type="text"] { flex: 1; min-width: 140px; width: 100%; }
+    input[type="number"] { width: 96px; font-variant-numeric: tabular-nums; }
+    input.phase-input {
+      width: 54px;
+      min-width: 54px;
+      text-align: center;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: #8c4a27;
+      background: #fdf3e3;
+      border-color: #e2c598;
+      border-radius: 999px;
+      padding: 7px 6px;
+    }
+    textarea {
+      width: 100%;
+      min-height: 220px;
+      resize: vertical;
+      line-height: 1.7;
+      margin-top: 6px;
+      overflow-y: hidden;
+      background-color: #fffcf7;
+      background-image: linear-gradient(transparent 95%, #efe5d8 95%);
+      background-size: 100% 28px;
+      padding: 10px 14px;
+    }
+    button { background: #8c4a27; color: #fffdf9; border: none; cursor: pointer; font-weight: 600; }
+    button.secondary { background: #f5ece0; color: #4a3120; border: 1px solid #d8c7b2; }
+    button.move-btn { background: #f7efe4; color: #5c3d28; border: 1px solid #dccbb5; padding: 5px 8px; font-size: 12px; border-radius: 7px; }
+    button.move-btn:disabled { opacity: 0.35; cursor: default; }
+    button.danger { background: #c44536; padding: 5px 9px; font-size: 12px; border-radius: 7px; }
+    table { width: 100%; border-collapse: separate; border-spacing: 0; margin: 12px 0 10px; border: 1px solid #e6d8c6; border-radius: 12px; overflow: hidden; }
+    th { background: #f4eadc; color: #5c3d28; font-weight: 700; font-size: 13px; padding: 10px 8px; border-bottom: 1px solid #e2d2be; text-align: left; }
+    td { border-bottom: 1px solid #f0e6d8; padding: 8px 6px; text-align: left; font-size: 14px; background: #fffdf9; }
+    tr:last-child td { border-bottom: none; }
+    .actions-cell { white-space: nowrap; display: flex; gap: 4px; }
+    .action-bar-mid { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 14px; }
+    .save-msg { font-size: 13px; font-weight: 600; color: #2e7d32; opacity: 0; transition: opacity 0.25s ease; }
+    .save-msg.show { opacity: 1; }
+    .summary { display: flex; flex-wrap: wrap; gap: 20px; background: #fdf6ec; border: 1px dashed #d8be9b; padding: 13px 16px; border-radius: 12px; font-size: 14px; margin: 14px 0; }
+    .cost-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 12px; }
+    .cost-box { background: #faf3e8; border: 1px solid #e2d3be; border-radius: 12px; padding: 11px 13px; }
+    .cost-box label { display: block; font-size: 13px; color: #6b4e38; margin-bottom: 5px; font-weight: 600; }
+    .cost-box input { width: 100%; }
+    .highlight { color: #8c4a27; font-size: 16px; }
+    .muted { color: #7a5c45; font-size: 13px; }
+     @media print {
+      body {
+        background: #fff !important;
+        padding: 0;
+        color: #000;
+      }
+      .app {
+        max-width: 100%;
+        border: none;
+        border-top: 3px solid #333;
+        border-radius: 0;
+        box-shadow: none;
+        padding: 0;
+      }
+      /* Ẩn các thanh điều hướng, nút bấm và cột Vị trí/Xóa khi in */
+      .tabs,
+      .action-bar-mid,
+      .no-print,
+      th:last-child,
+      td:last-child {
+        display: none !important;
+      }
+      /* Biến các ô nhập liệu thành chữ phẳng gọn gàng trên giấy */
+      input, textarea {
+        border: none !important;
+        box-shadow: none !important;
+        background: transparent !important;
+        padding: 2px 0 !important;
+        color: #000 !important;
+      }
+      #recipeName {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 22px;
+        font-weight: 700;
+      }
+      input.phase-input {
+        border: 1px solid #999 !important;
+        padding: 2px 6px !important;
+      }
+      textarea {
+        background-image: none !important;
+        min-height: auto !important;
+      }
+      table {
+        border: 1px solid #999;
+      }
+      th {
+        background: #eee !important;
+        color: #000 !important;
+        border-bottom: 1px solid #999;
+      }
+      td {
+        border-bottom: 1px solid #ddd;
+      }
+      .summary {
+        border: 1px solid #999;
+        background: #f9f9f9 !important;
+      }
+    }
+    .ai-card {
+      margin-top: 18px;
+      background: #faf3e8;
+      border: 1.5px solid #e2c598;
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .ai-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .ai-title {
+      font-weight: 700;
+      color: #5c2d16;
+      font-size: 15px;
+    }
+    .ai-key-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .ai-key-row input {
+      width: 210px;
+      padding: 6px 10px;
+      font-size: 13px;
+    }
+    .ai-chat-box {
+      max-height: 280px;
+      overflow-y: auto;
+      background: #fffdf9;
+      border: 1px solid #e6d8c6;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .ai-msg {
+      padding: 8px 12px;
+      border-radius: 10px;
+      max-width: 90%;
+      white-space: pre-wrap;
+    }
+    .ai-msg.user {
+      align-self: flex-end;
+      background: #8c4a27;
+      color: #fffdf9;
+    }
+    .ai-msg.bot {
+      align-self: flex-start;
+      background: #f4eadc;
+      color: #3a2618;
+    }
+       .ai-input-row {
+      display: flex;
+      gap: 8px;
+      width: 100%;
+    }
+    .ai-input-row input {
+      flex: 1;
+      min-width: 0;
+      width: 100%;
+    }
+    .ai-input-row button {
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    @media print {
+      .ai-card { display: none !important; }
+    }
+    .app {
+      padding-top: 0;
+      border-top: none;
+      overflow: hidden;
+    }
+        .bakery-banner {
+      background: linear-gradient(180deg, #fdf5e8 0%, #f8ebd7 100%);
+      margin: 0 -20px 18px -20px;
+      padding: 12px 16px 10px;
+      border-top: 4px solid #c98a4b;
+      border-bottom: 1.5px dashed #dec6a4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .bakery-banner svg {
+      width: 100%;
+      max-width: 680px;
+      height: auto;
+      display: block;
+    }
+    @media print {
+      .bakery-banner {
+        background: #fff !important;
+        border-top: 2px solid #333;
+        border-bottom: 1px dashed #999;
+        padding: 4px 0;
+      }
+    }
+    #chefHatBtn {
+      cursor: pointer;
+    }
+            /* Chấm đỏ thông báo trên nón bếp */
+    .tip-dot-pulse {
+      transform-origin: 343px 15px;
+      animation: dotPulse 1.8s ease-out infinite;
+    }
+    .tip-dot.read,
+    .tip-dot-pulse.read {
+      opacity: 0;
+      animation: none;
+      transition: opacity 0.3s ease;
+    }
+    @keyframes dotPulse {
+      0% { transform: scale(0.9); opacity: 0.75; }
+      70% { transform: scale(2.1); opacity: 0; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+
+    /* Bong bóng chat bật nảy bất ngờ & mờ dần khi tắt */
+    .baking-tip-bar {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      max-width: 540px;
+      margin: 0 auto;
+      background: linear-gradient(135deg, #fff6e5 0%, #f9dcb0 100%);
+      border: 1.5px solid #c98a4b;
+      border-radius: 18px;
+      padding: 0 15px;
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      pointer-events: none;
+      transform: translateY(-16px) scale(0.55);
+      transform-origin: top center;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #4a230e;
+      line-height: 1.5;
+      box-shadow: 0 10px 24px rgba(140, 74, 39, 0.22);
+      /* Hiệu ứng khi THU VÀO & MỜ DẦN */
+      transition:
+        opacity 0.65s ease,
+        transform 0.5s ease,
+        max-height 0.5s ease,
+        padding 0.5s ease,
+        margin 0.5s ease;
+    }
+    /* Mũi tên nhọn chỉ lên nón bếp */
+    .baking-tip-bar::before {
+      content: "";
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%) rotate(45deg);
+      width: 14px;
+      height: 14px;
+      background: #fbe9ca;
+      border-top: 1.5px solid #c98a4b;
+      border-left: 1.5px solid #c98a4b;
+    }
+    /* Chấm đỏ nhỏ trên góc bong bóng chat */
+    .baking-tip-bar::after {
+      content: "";
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      width: 11px;
+      height: 11px;
+      background: #e53935;
+      border: 2px solid #fffdf9;
+      border-radius: 50%;
+      box-shadow: 0 2px 5px rgba(229, 57, 53, 0.4);
+    }
+    /* Hiệu ứng BẬT NẢY BẤT NGỜ khi xuất hiện */
+    .baking-tip-bar.show {
+      opacity: 1;
+      max-height: 160px;
+      padding: 11px 15px;
+      margin: -4px auto 16px auto;
+      overflow: visible;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+      transition:
+        opacity 0.22s ease-out,
+        transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1),
+        max-height 0.35s ease-out,
+        padding 0.35s ease-out,
+        margin 0.35s ease-out;
+    }
+
+    .baking-tip-close {
+      background: rgba(140, 74, 39, 0.12);
+      color: #5c2d16;
+      border: none;
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      padding: 0;
+      font-size: 16px;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .baking-tip-close:hover {
+      background: #8c4a27;
+      color: #fffdf9;
+    }
+    @keyframes tipPopIn {
+      from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @media print {
+      .baking-tip-bar { display: none !important; }
+    }
+    /* Chuyển động nhẹ mặc định cho băng rôn */
+    .wheat-left {
+      transform-origin: 110px 52px;
+      animation: swayLeft 4.5s ease-in-out infinite;
+    }
+    .wheat-right {
+      transform-origin: 530px 52px;
+      animation: swayRight 4.5s ease-in-out infinite;
+    }
+    .chef-hat-group {
+      animation: hatFloat 3.2s ease-in-out infinite;
+    }
+
+    /* Tương tác khi đưa chuột vào băng rôn */
+    .bakery-banner {
+      cursor: pointer;
+    }
+    .bakery-banner:hover .rolling-pin {
+      animation: pinRoll 0.7s ease-in-out infinite alternate;
+    }
+    .bakery-banner:hover .whisk-tool {
+      animation: whiskBeat 0.45s ease-in-out infinite alternate;
+    }
+    .bakery-banner:hover .chef-hat-badge {
+      stroke: #8c4a27;
+      stroke-width: 2.6;
+      transition: all 0.25s ease;
+    }
+
+    @keyframes swayLeft {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(3.5deg); }
+    }
+    @keyframes swayRight {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-3.5deg); }
+    }
+    @keyframes hatFloat {
+      0%, 100% { transform: translate(320px, 39px); }
+      50% { transform: translate(320px, 35.5px); }
+    }
+    @keyframes pinRoll {
+      from { transform: translate(226px, 38px) rotate(-38deg); }
+      to { transform: translate(226px, 38px) rotate(-16deg); }
+    }
+    @keyframes whiskBeat {
+      from { transform: translate(414px, 38px) rotate(18deg); }
+      to { transform: translate(414px, 38px) rotate(38deg); }
+    }
+    .tabs {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 10px;
+      margin-bottom: 18px;
+      border-bottom: 2px dashed #e2d5c3;
+      padding-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .tab-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .kitchen-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: transparent !important;
+      border: none !important;
+      color: #6b533f;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 0 2px 0 0;
+      margin-bottom: -2px;
+      cursor: pointer;
+      user-select: none;
+      opacity: 0.88;
+      transition: opacity 0.2s ease;
+    }
+    .kitchen-status:hover {
+      opacity: 1;
+    }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #31a24c;
+      box-shadow: 0 0 4px rgba(49, 162, 76, 0.65);
+      flex-shrink: 0;
+      animation: statusBreath 2.4s ease-in-out infinite;
+    }
+    @keyframes statusBreath {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.15); opacity: 0.75; }
+    }
+
+ </style>
+</head>
+<body>
+  <div class="app">
+               <div class="bakery-banner">
+      <svg viewBox="0 0 640 76" xmlns="http://w3.org">
+        <line x1="16" y1="38" x2="95" y2="38" stroke="#cfa978" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.85" />
+        <line x1="545" y1="38" x2="624" y2="38" stroke="#cfa978" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.85" />
+
+        <!-- Bông lúa mì bên trái -->
+        <g class="wheat-left" stroke="#8c4a27" fill="#eab86b" stroke-width="1.4" stroke-linecap="round">
+          <path d="M110 52 Q145 36 185 34" fill="none" stroke-width="1.6" />
+          <ellipse cx="132" cy="40" rx="6" ry="2.8" transform="rotate(-25 132 40)" />
+          <ellipse cx="148" cy="34" rx="6" ry="2.8" transform="rotate(-20 148 34)" />
+          <ellipse cx="164" cy="30" rx="6" ry="2.8" transform="rotate(-15 164 30)" />
+          <ellipse cx="138" cy="49" rx="6" ry="2.8" transform="rotate(15 138 49)" />
+          <ellipse cx="154" cy="44" rx="6" ry="2.8" transform="rotate(12 154 44)" />
+          <ellipse cx="170" cy="40" rx="5.5" ry="2.6" transform="rotate(10 170 40)" />
+          <ellipse cx="182" cy="34" rx="5" ry="2.3" transform="rotate(-5 182 34)" />
+        </g>
+
+        <!-- Cây cán bột chéo bên trái -->
+        <g class="rolling-pin" transform="translate(226, 38) rotate(-28)" stroke="#7a4322" stroke-width="1.8" fill="#eab86b">
+          <rect x="-24" y="-6" width="48" height="12" rx="3" />
+          <rect x="-33" y="-2.5" width="9" height="5" rx="2" fill="#fffdf9" />
+          <rect x="24" y="-2.5" width="9" height="5" rx="2" fill="#fffdf9" />
+        </g>
+
+        <!-- TÂM ĐIỂM GIỮA: Bấm vào để xem mẹo làm bánh -->
+        <g id="chefHatBtn" pointer-events="all" title="Có mẹo làm bánh mới! Bấm để xem">
+          <circle class="chef-hat-badge" cx="320" cy="38" r="31" fill="#fffdf9" stroke="#d49446" stroke-width="2" />
+          <g class="chef-hat-group" style="pointer-events: none;" transform="translate(320, 39)">
+            <path d="M-15 6 L-15 -2 C-24 -3, -24 -16, -13 -16 C-10 -24, 10 -24, 13 -16 C24 -16, 24 -3, 15 -2 L15 6 Z" fill="#ffffff" stroke="#7a4322" stroke-width="2" stroke-linejoin="round" />
+            <rect x="-15" y="4" width="30" height="7" rx="1.5" fill="#fdf3e3" stroke="#7a4322" stroke-width="1.8" />
+            <line x1="-6" y1="-11" x2="-5" y2="1" stroke="#cfa978" stroke-width="1.5" stroke-linecap="round" />
+            <line x1="0" y1="-13" x2="0" y2="1" stroke="#cfa978" stroke-width="1.5" stroke-linecap="round" />
+            <line x1="6" y1="-11" x2="5" y2="1" stroke="#cfa978" stroke-width="1.5" stroke-linecap="round" />
+          </g>
+          <!-- Chấm đỏ thông báo ở góc nón bếp -->
+          <circle id="tipDotPulse" class="tip-dot-pulse" cx="343" cy="15" r="6" fill="#e53935" />
+          <circle id="tipDot" class="tip-dot" cx="343" cy="15" r="5.5" fill="#e53935" stroke="#fffdf9" stroke-width="2" />
+        </g>
+
+        <!-- Phới lồng đánh trứng bên phải -->
+        <g class="whisk-tool" transform="translate(414, 38) rotate(28)" stroke="#7a4322" stroke-width="1.7" fill="none">
+          <rect x="-3" y="8" width="6" height="22" rx="3" fill="#eab86b" />
+          <path d="M-2 8 C-11 -4, -9 -22, 0 -24 C9 -22, 11 -4, 2 8" />
+          <path d="M-1 8 C-6 -4, -5 -20, 0 -24 C5 -20, 6 -4, 1 8" />
+          <line x1="0" y1="8" x2="0" y2="-24" />
+        </g>
+
+        <!-- Bông lúa mì bên phải -->
+        <g class="wheat-right" stroke="#8c4a27" fill="#eab86b" stroke-width="1.4" stroke-linecap="round">
+          <path d="M530 52 Q495 36 455 34" fill="none" stroke-width="1.6" />
+          <ellipse cx="508" cy="40" rx="6" ry="2.8" transform="rotate(25 508 40)" />
+          <ellipse cx="492" cy="34" rx="6" ry="2.8" transform="rotate(20 492 34)" />
+          <ellipse cx="476" cy="30" rx="6" ry="2.8" transform="rotate(15 476 30)" />
+          <ellipse cx="502" cy="49" rx="6" ry="2.8" transform="rotate(-15 502 49)" />
+          <ellipse cx="486" cy="44" rx="6" ry="2.8" transform="rotate(-12 486 44)" />
+          <ellipse cx="470" cy="40" rx="5.5" ry="2.6" transform="rotate(-10 470 40)" />
+          <ellipse cx="458" cy="34" rx="5" ry="2.3" transform="rotate(5 458 34)" />
+        </g>
+      </svg>
+    </div>
+
+    <div id="bakingTipBar" class="baking-tip-bar no-print">
+      <span id="bakingTipText"></span>
+      <button id="closeTipBtn" class="baking-tip-close" type="button" title="Đóng mẹo">×</button>
+    </div>
+
+    <div class="tabs">
+      <div class="tab-group">
+        <button type="button" class="tab-btn active" data-tab="page-recipe">1. Công thức làm bánh</button>
+        <button type="button" class="tab-btn" data-tab="page-cost">2. Tính giá Cost</button>
+      </div>
+
+      <div id="kitchenStatus" class="kitchen-status no-print" title="Bấm để đổi trạng thái làm bếp">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="statusText">Đang hoạt động trong bếp</span>
+      </div>
+    </div>
+
+    <div id="page-recipe" class="page active">
+      <h1>🥐 Đơn thử nghiệm bánh </h1>
+
+           <div class="row no-print" style="background: #faf3e8; padding: 10px 12px; border-radius: 12px; border: 1px solid #e6d8c6;">
+        <select id="savedSelect" style="flex: 1; min-width: 180px;">
+          <option value="">-- Mở công thức đã lưu --</option>
+        </select>
+        <button id="deleteSavedBtn" class="secondary" type="button">Xóa bản lưu</button>
+        <button id="clearBtn" class="secondary" type="button">Làm trống trang</button>
+      </div>
+
+      <div class="row">
+        <input id="recipeName" type="text" placeholder="Tên công thức (tự đặt)" />
+        <label class="muted">Số phần: <input id="servings" type="number" min="1" step="1" value="1" /></label>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 68px;">Pha</th>
+            <th>Nguyên liệu</th>
+            <th style="width: 105px;">Khối lượng (g)</th>
+            <th style="width: 95px;">Tỉ lệ (%)</th>
+            <th style="width: 105px;">Vị trí / Xóa</th>
+          </tr>
+        </thead>
+        <tbody id="list"></tbody>
+      </table>
+                <div class="action-bar-mid">
+        <button id="addRowBtn" type="button">+ Thêm dòng</button>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span id="saveMsg" class="save-msg"></span>
+          <button id="printBtn" class="secondary" type="button">🖨️ In phiếu</button>
+          <button id="saveBtn" type="button">Lưu công thức</button>
+        </div>
+      </div>
+
+                 <div class="summary" id="summary-bar" style="justify-content: space-between; align-items: center;">
+        <div class="no-print" style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+          <label class="muted" for="targetTotal">Quy đổi tổng mẻ (g):</label>
+          <input id="targetTotal" type="number" min="1" step="1" placeholder="VD: 1000" style="width: 96px; padding: 6px 8px;" />
+          <button id="scaleTotalBtn" class="secondary" type="button" style="padding: 6px 12px;">Áp dụng</button>
+        </div>
+        <div id="summary" style="display: flex; flex-wrap: wrap; gap: 20px; margin-left: auto;"></div>
+      </div>
+
+      <div style="margin-bottom: 14px;">
+        <label class="muted" for="recipeNotes"><strong>Ghi chú &amp; Quy trình thực hiện:</strong></label>
+        <textarea id="recipeNotes" placeholder="Viết quy trình các pha A, B, nhiệt độ nướng hoặc lưu ý..."></textarea>
+      </div>
+    
+      <div class="row no-print">
+        <button id="exportBtn" class="secondary" type="button">📥 Xuất file sao lưu</button>
+        <button id="importBtn" class="secondary" type="button">📤 Nhập từ file</button>
+        <input id="importFile" type="file" accept=".json" style="display: none;" />
+      </div>
+      <div class="ai-card no-print">
+        <div class="ai-header">
+          <div class="ai-title">🤖 Trợ lý AI Sổ Tay Bánh</div>
+          <div class="ai-key-row">
+            <input id="geminiKey" type="password" placeholder="Dán Gemini API Key..." />
+            <button id="saveKeyBtn" class="secondary" type="button" style="padding: 6px 10px; font-size: 13px;">Lưu Key</button>
+        </div>
+        <div id="aiChatBox" class="ai-chat-box">
+          <div class="ai-msg bot">Chào bạn! Mình đã sẵn sàng đọc bảng nguyên liệu và quy trình bạn đang mở. Hãy hỏi mình cách chỉnh độ ẩm, nhiệt độ nướng hoặc sửa lỗi mẻ bánh nhé.</div>
+        </div>
+        <div class="ai-input-row">
+          <input id="aiPrompt" type="text" placeholder="VD: Tỉ lệ nước và bơ này đã ổn chưa? Nướng nhiệt độ nào?" />
+          <button id="aiSendBtn" type="button">Gửi AI</button>
+        </div>
+      </div>
+      </div>
+</div>
+
+    <div id="page-cost" class="page">
+      <h1>🧾 Tính giá Cost nguyên liệu &amp; bánh</h1>
+      <p class="muted" id="costRecipeTitle">Đang tính cho công thức hiện tại</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Nguyên liệu</th>
+            <th style="width: 95px;">Dùng (g)</th>
+            <th style="width: 135px;">Giá mua / 1kg (đ)</th>
+            <th style="width: 120px;">Thành tiền (đ)</th>
+          </tr>
+        </thead>
+        <tbody id="costList"></tbody>
+      </table>
+      <div class="cost-grid">
+        <div class="cost-box"><label for="packagingCost">Bao bì / Hộp / Tem cả mẻ (đ)</label><input id="packagingCost" type="number" min="0" step="500" value="0" /></div>
+        <div class="cost-box"><label for="overheadPct">Hao hụt &amp; Điện nước (%)</label><input id="overheadPct" type="number" min="0" step="1" value="10" /></div>
+        <div class="cost-box"><label for="targetMargin">Tỉ lệ Cost mong muốn (% giá bán)</label><input id="targetMargin" type="number" min="1" max="95" step="1" value="30" /></div>
+      </div>
+      <div class="summary" id="costSummary"></div>
+    </div>
+  </div>
+  <script>
+    const STORAGE_KEY = "tu_chinh_cong_thuc_v3";
+    const PRICE_KEY = "bang_gia_nguyen_lieu_v1";
+    let items = new Array();
+    let lastServings = 1;
+    let saveTimer;
+    let priceBook = JSON.parse(localStorage.getItem(PRICE_KEY) || "{}");
+    const CLOUD_URL = "https://script.google.com/macros/s/AKfycbyMqaWm3s-8G1go9bEvcj99v1gRlzQu_kA4OaeplRrcq_tfbg-pUqhaoJkYnL8uezH0MA/exec";
+
+    async function syncFromCloud() {
+      if (!CLOUD_URL || CLOUD_URL.includes("DAN_LINK")) return;
+      try {
+        const res = await fetch(CLOUD_URL);
+        const data = await res.json();
+        if (data.recipes) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(data.recipes));
+          loadSavedList();
+        }
+        if (data.prices) {
+          priceBook = data.prices;
+          localStorage.setItem(PRICE_KEY, JSON.stringify(priceBook));
+          renderCost();
+        }
+      } catch (e) {
+        console.log("Đang dùng dữ liệu ngoại tuyến:", e);
+      }
+    }
+
+    async function syncToCloud() {
+      if (!CLOUD_URL || CLOUD_URL.includes("DAN_LINK")) return;
+      try {
+        await fetch(CLOUD_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+          },
+          body: JSON.stringify({
+            recipes: JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"),
+            prices: JSON.parse(localStorage.getItem(PRICE_KEY) || "{}")
+          })
+        });
+      } catch (e) {
+        console.log("Lỗi đồng bộ lên Google Sheets:", e);
+      }
+    }
+
+    const $ = (id) => document.getElementById(id);
+    const fmt = (n) => Math.round(n).toLocaleString("vi-VN");
+    const esc = (s) => String(s || "").replace(/"/g, "&quot;");
+
+    const PHASE_COLORS = {
+      A: { bg: "#fdf3e3", border: "#e2c598", text: "#8c4a27" }, // Vàng bơ ấm
+      B: { bg: "#fde8ec", border: "#eeb6c2", text: "#9c2b45" }, // Hồng dâu
+      C: { bg: "#e8f4ea", border: "#b3d8ba", text: "#2b6b39" }, // Xanh lá trà (Matcha)
+      D: { bg: "#e7f1fa", border: "#b2d0ec", text: "#235a8c" }, // Xanh việt quất
+      E: { bg: "#f2ebfa", border: "#d0bce8", text: "#5c338c" }, // Tím khoai môn
+      F: { bg: "#fff0e3", border: "#f2c199", text: "#a84a14" }, // Cam đào
+      G: { bg: "#e5f6f5", border: "#a8dcd8", text: "#1e6b66" }, // Xanh bạc hà
+      H: { bg: "#fcf8df", border: "#e3d68f", text: "#7a6714" }, // Vàng chanh tươi
+      I: { bg: "#f3ece7", border: "#cbb8ab", text: "#5c4333" }, // Nâu socola sữa
+      J: { bg: "#fcebf5", border: "#e8b8d5", text: "#8f2c66" }, // Hồng mâm xôi
+      K: { bg: "#edf5e6", border: "#c2dba8", text: "#456b22" }, // Xanh bơ (Avocado)
+      L: { bg: "#ebf0fa", border: "#b8c7eb", text: "#2e4687" }  // Xanh hoa đậu biếc
+    };
+
+    function getPhaseStyle(phase) {
+      const clean = (phase || "").trim().toUpperCase();
+      if (!clean) return "";
+      const ch = clean.charAt(0);
+      const c = PHASE_COLORS[ch];
+      if (c) {
+        return "background:" + c.bg + ";border-color:" + c.border + ";color:" + c.text + ";";
+      }
+      // Tự động tạo màu pastel riêng cho các chữ cái từ M đến Z (hoặc số)
+      const code = clean.charCodeAt(0);
+      const hue = (code * 47) % 360;
+      return "background:hsl(" + hue + ",70%,94%);border-color:hsl(" + hue + ",55%,75%);color:hsl(" + hue + ",55%,32%);";
+    }
+
+    function autoResizeNotes() {
+      const el = $("recipeNotes");
+      el.style.height = "auto";
+      el.style.height = Math.max(220, el.scrollHeight) + "px";
+    }
+    $("recipeNotes").addEventListener("input", autoResizeNotes);
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll(".tab-btn, .page").forEach(el => el.classList.remove("active"));
+        btn.classList.add("active");
+        $(btn.dataset.tab).classList.add("active");
+        if (btn.dataset.tab === "page-cost") renderCost();
+      };
+    });
+
+    function render() {
+      const tbody = $("list");
+      tbody.innerHTML = "";
+      const total = items.reduce((s, i) => s + i.grams, 0);
+
+      if (!items.length) {
+        tbody.innerHTML = '<tr><td colspan="5" class="muted">Chưa có dòng nào. Bấm "+ Thêm dòng" bên dưới để bắt đầu.</td></tr>';
+      } else {
+        items.forEach((item, idx) => {
+          const pct = total > 0 ? (item.grams / total) * 100 : 0;
+          const tr = document.createElement("tr");
+          tr.innerHTML =
+            '<td><input type="text" class="phase-input" maxlength="4" placeholder="A" style="' + getPhaseStyle(item.phase) + '" value="' + esc(item.phase) + '" data-idx="' + idx + '" data-field="phase" /></td>' +
+            '<td><input type="text" placeholder="Tên nguyên liệu" value="' + esc(item.name) + '" data-idx="' + idx + '" data-field="name" /></td>' +
+            '<td><input type="number" min="0" step="0.1" value="' + Number(item.grams.toFixed(2)) + '" data-idx="' + idx + '" data-field="grams" /></td>' +
+            '<td><input type="number" min="0" step="0.1" value="' + Number(pct.toFixed(2)) + '" data-idx="' + idx + '" data-field="pct" /></td>' +
+            '<td><div class="actions-cell">' +
+              '<button type="button" class="move-btn" data-move="-1" data-idx="' + idx + '" ' + (idx === 0 ? "disabled" : "") + '>▲</button>' +
+              '<button type="button" class="move-btn" data-move="1" data-idx="' + idx + '" ' + (idx === items.length - 1 ? "disabled" : "") + '>▼</button>' +
+              '<button type="button" class="danger" data-remove="' + idx + '">X</button>' +
+            '</div></td>';
+          tbody.appendChild(tr);
+        });
+      }
+
+      const servings = Math.max(1, Number($("servings").value) || 1);
+      $("summary").innerHTML = '<div><strong>Tổng mẻ:</strong> ' + total.toFixed(1) + ' g (100%)</div><div><strong>Mỗi phần:</strong> ' + (total / servings).toFixed(1) + ' g</div>'; saveDraft();}
+
+    function renderCost() {
+      const name = $("recipeName").value.trim();
+      $("costRecipeTitle").textContent = name ? "Công thức: " + name : "Công thức chưa đặt tên (tự động lấy nguyên liệu từ Trang 1)";
+
+      const tbody = $("costList");
+      tbody.innerHTML = "";
+      let ingCostTotal = 0;
+
+      if (!items.length) {
+        tbody.innerHTML = '<tr><td colspan="4" class="muted">Chưa có nguyên liệu. Hãy thêm nguyên liệu ở Trang 1 trước.</td></tr>';
+      } else {
+        items.forEach((item, idx) => {
+          const key = item.name.trim().toLowerCase();
+          const unitPrice = item.pricePerKg ?? (key && priceBook[key] ? priceBook[key] : 0);
+          item.pricePerKg = unitPrice;
+          const lineCost = (item.grams / 1000) * unitPrice;
+          ingCostTotal += lineCost;
+
+          const tr = document.createElement("tr");
+          tr.innerHTML =
+            '<td>' + (item.name ? esc(item.name) : '<span class="muted">(Chưa đặt tên)</span>') + '</td>' +
+            '<td>' + Number(item.grams.toFixed(1)) + ' g</td>' +
+            '<td><input type="number" min="0" step="1000" value="' + unitPrice + '" data-cidx="' + idx + '" /></td>' +
+            '<td><strong>' + fmt(lineCost) + ' đ</strong></td>';
+          tbody.appendChild(tr);
+        });
+      }
+
+      const pack = Math.max(0, Number($("packagingCost").value) || 0);
+      const overhead = Math.max(0, Number($("overheadPct").value) || 0);
+      const margin = Math.min(95, Math.max(1, Number($("targetMargin").value) || 30));
+      const servings = Math.max(1, Number($("servings").value) || 1);
+
+      const batchCost = ingCostTotal * (1 + overhead / 100) + pack;
+      const unitCost = batchCost / servings;
+      const suggestedPrice = unitCost / (margin / 100);
+
+      $("costSummary").innerHTML =
+        '<div><strong>Tiền nguyên liệu:</strong> ' + fmt(ingCostTotal) + ' đ</div>' +
+        '<div><strong>Tổng vốn cả mẻ:</strong> ' + fmt(batchCost) + ' đ</div>' +
+        '<div><strong>Giá vốn / 1 phần:</strong> <span class="highlight"><strong>' + fmt(unitCost) + ' đ</strong></span></div>' +
+        '<div><strong>Giá bán gợi ý (Cost ' + margin + '%):</strong> <span class="highlight"><strong>' + fmt(suggestedPrice) + ' đ</strong></span></div>';
+    }
+
+    $("costList").addEventListener("change", (e) => {
+      const idx = e.target.dataset.cidx;
+      if (idx === undefined) return;
+      const val = Math.max(0, parseFloat(e.target.value) || 0);
+      items[idx].pricePerKg = val;
+      const key = items[idx].name.trim().toLowerCase();
+      if (key) {
+        priceBook[key] = val;
+        localStorage.setItem(PRICE_KEY, JSON.stringify(priceBook));
+      }
+      saveDraft();
+      renderCost();
+    });
+
+    ["packagingCost", "overheadPct", "targetMargin"].forEach(id => { $(id).oninput = renderCost; });
+    $("costList").addEventListener("keydown", (e) => {
+      const cidx = e.target.dataset.cidx;
+      if (cidx === undefined) return;
+
+      const row = Number(cidx);
+      let targetRow = -1;
+
+      if (e.key === "Enter" || e.key === "ArrowDown") {
+        e.preventDefault();
+        if (row < items.length - 1) targetRow = row + 1;
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        if (row > 0) targetRow = row - 1;
+      }
+
+      if (targetRow !== -1) {
+        e.target.dispatchEvent(new Event("change", { bubbles: true }));
+        setTimeout(() => {
+          const nextInput = document.querySelector('#costList input[data-cidx="' + targetRow + '"]');
+          if (nextInput) {
+            nextInput.focus();
+            nextInput.select();
+          }
+        }, 0);
+      }
+    });
+
+    $("addRowBtn").onclick = () => {
+      items.push({ phase: "", name: "", grams: 0, pricePerKg: 0 });
+      render();
+      const inputs = document.querySelectorAll('#list input[data-field="name"]');
+      if (inputs.length) inputs[inputs.length - 1].focus();
+    };
+
+    $("list").addEventListener("change", (e) => {
+      const { idx, field } = e.target.dataset;
+      if (idx === undefined) return;
+      if (field === "phase") items[idx].phase = e.target.value.trim().toUpperCase();
+      if (field === "name") {
+        items[idx].name = e.target.value.trim();
+        const key = items[idx].name.toLowerCase();
+        if (key && priceBook[key]) items[idx].pricePerKg = priceBook[key];
+      }
+      if (field === "grams") {
+        const val = parseFloat(e.target.value);
+        if (!isNaN(val) && val >= 0) items[idx].grams = val;
+      }
+      if (field === "pct") {
+        const newPct = parseFloat(e.target.value);
+        const total = items.reduce((s, i) => s + i.grams, 0);
+        const other = total - items[idx].grams;
+        if (!isNaN(newPct) && newPct >= 0 && newPct < 100 && other > 0) {
+          items[idx].grams = (newPct * other) / (100 - newPct);
+        }
+      }
+      render();
+    });
+    const FIELD_ORDER = ["phase", "name", "grams", "pct"];
+
+    $("list").addEventListener("keydown", (e) => {
+      const { idx, field } = e.target.dataset;
+      if (idx === undefined || !field) return;
+
+      const row = Number(idx);
+      const col = FIELD_ORDER.indexOf(field);
+      if (col === -1) return;
+
+      let targetRow = row;
+      let targetCol = col;
+      let isNavigating = false;
+
+      if (e.key === "Enter" || e.key === "ArrowDown") {
+        e.preventDefault();
+        if (e.key === "Enter" && row === items.length - 1) {
+          // Nhấn Enter ở dòng cuối cùng -> tự tạo dòng mới
+          e.target.dispatchEvent(new Event("change", { bubbles: true }));
+          setTimeout(() => {
+            items.push({ phase: "", name: "", grams: 0, pricePerKg: 0 });
+            render();
+            const newInputs = document.querySelectorAll('#list input[data-field="name"]');
+            if (newInputs.length) newInputs[newInputs.length - 1].focus();
+          }, 0);
+          return;
+        }
+        if (row < items.length - 1) {
+          targetRow = row + 1;
+          isNavigating = true;
+        }
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        if (row > 0) {
+          targetRow = row - 1;
+          isNavigating = true;
+        }
+      } else if (e.key === "ArrowRight") {
+        const atEnd = e.target.type === "number" || e.target.selectionStart === e.target.value.length;
+        if (atEnd && col < FIELD_ORDER.length - 1) {
+          e.preventDefault();
+          targetCol = col + 1;
+          isNavigating = true;
+        }
+      } else if (e.key === "ArrowLeft") {
+        const atStart = e.target.type === "number" || e.target.selectionStart === 0;
+        if (atStart && col > 0) {
+          e.preventDefault();
+          targetCol = col - 1;
+          isNavigating = true;
+        }
+      }
+
+      if (isNavigating) {
+        e.target.dispatchEvent(new Event("change", { bubbles: true }));
+        setTimeout(() => {
+          const nextField = FIELD_ORDER[targetCol];
+          const nextEl = document.querySelector('#list input[data-idx="' + targetRow + '"][data-field="' + nextField + '"]');
+          if (nextEl) {
+            nextEl.focus();
+            if (nextEl.type === "number") nextEl.select();
+          }
+        }, 0);
+      }
+    });
+
+    $("list").addEventListener("click", (e) => {
+      const { move, idx, remove } = e.target.dataset;
+      if (move !== undefined) {
+        const i = Number(idx), t = i + Number(move);
+        if (t >= 0 && t < items.length) {
+          [items[i], items[t]] = [items[t], items[i]];
+          render();
+        }
+      } else if (remove !== undefined) {
+        items.splice(Number(remove), 1);
+        render();
+      }
+    });
+
+    $("servings").onchange = () => {
+      const next = Math.max(1, Number($("servings").value) || 1);
+      items.forEach(i => { i.grams *= next / lastServings; });
+      lastServings = next;
+      render();
+    };
+
+    $("scaleTotalBtn").onclick = () => {
+      const target = parseFloat($("targetTotal").value);
+      const total = items.reduce((s, i) => s + i.grams, 0);
+      if (target > 0 && total > 0) {
+        items.forEach(i => { i.grams *= target / total; });
+        render();
+      }
+    };
+
+    function loadSavedList() {
+      const store = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      const sel = $("savedSelect");
+      sel.innerHTML = '<option value="">-- Mở công thức đã lưu --</option>';
+      Object.keys(store).forEach(k => sel.add(new Option(k, k)));
+    }
+
+    $("saveBtn").onclick = () => {
+      const name = $("recipeName").value.trim();
+      const msg = $("saveMsg");
+      clearTimeout(saveTimer);
+
+      if (!name || !items.length) {
+        msg.textContent = !name ? "Nhập tên công thức trước!" : "Chưa có nguyên liệu!";
+        msg.style.color = "#b83b2a";
+        msg.classList.add("show");
+        saveTimer = setTimeout(() => msg.classList.remove("show"), 2000);
+        return;
+      }
+
+      const store = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      store[name] = {
+        servings: Math.max(1, Number($("servings").value) || 1),
+        notes: $("recipeNotes").value,
+        packagingCost: Number($("packagingCost").value) || 0,
+        overheadPct: Number($("overheadPct").value) || 0,
+        targetMargin: Number($("targetMargin").value) || 30,
+        items
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+      syncToCloud(); // <-- Dán thêm dòng này vào đây
+      loadSavedList();
+      $("savedSelect").value = name;
+
+      msg.textContent = "✓ Đã lưu!";
+      msg.style.color = "#2e7d32";
+
+  msg.classList.add("show");
+  saveTimer = setTimeout(() => msg.classList.remove("show"), 2000);};
+
+    $("savedSelect").onchange = () => {
+      const name = $("savedSelect").value;
+      if (!name) return;
+      const rec = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}")[name];
+      if (!rec) return;
+      $("recipeName").value = name;
+      $("servings").value = lastServings = rec.servings || 1;
+      $("recipeNotes").value = rec.notes || "";
+      $("packagingCost").value = rec.packagingCost || 0;
+      $("overheadPct").value = rec.overheadPct ?? 10;
+      $("targetMargin").value = rec.targetMargin || 30;
+      items = rec.items.map(i => ({ ...i }));
+      render();
+      renderCost();};
+
+$("deleteSavedBtn").onclick = () => {
+  const name = $("savedSelect").value;
+  if (!name) return;
+  if (!confirm('Bạn có chắc muốn xóa công thức "' + name + '" khỏi danh sách đã lưu không?')) return;
+  const store = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+  delete store[name];
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+  loadSavedList();};
+
+$("clearBtn").onclick = () => {
+  const hasData = items.length > 0 || $("recipeName").value.trim() !== "" || $("recipeNotes").value.trim() !== "";
+  if (hasData && !confirm("Bạn có chắc muốn làm trống toàn bộ bảng và ghi chú hiện tại không?")) return;
+  items = new Array();
+  $("recipeName").value = $("recipeNotes").value = "";
+  $("servings").value = lastServings = 1;
+  $("packagingCost").value = 0;
+  render();
+  renderCost();};
+
+    $("printBtn").onclick = () => {
+      autoResizeNotes();
+      window.print();
+    };
+    $("exportBtn").onclick = () => {
+      const backupData = {
+        recipes: JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"),
+        prices: JSON.parse(localStorage.getItem(PRICE_KEY) || "{}")
+      };
+      if (!Object.keys(backupData.recipes).length && !Object.keys(backupData.prices).length) {
+        alert("Chưa có công thức hoặc bảng giá nào để sao lưu!");
+        return;
+      }
+      const blob = new Blob([JSON.stringify(backupData, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const today = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = "sao-luu-cong-thuc-banh-" + today + ".json";
+      a.click();
+      URL.revokeObjectURL(url);
+    };
+
+    $("importBtn").onclick = () => {
+      $("importFile").value = "";
+      $("importFile").click();
+    };
+
+    $("importFile").onchange = (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const data = JSON.parse(ev.target.result);
+          if (!data || typeof data !== "object" || (!data.recipes && !data.prices)) {
+            alert("File không đúng định dạng sao lưu của ứng dụng!");
+            return;
+          }
+          const currentRecipes = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+          const currentPrices = JSON.parse(localStorage.getItem(PRICE_KEY) || "{}");
+
+          const mergedRecipes = Object.assign({}, currentRecipes, data.recipes || {});
+          const mergedPrices = Object.assign({}, currentPrices, data.prices || {});
+
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(mergedRecipes));
+          localStorage.setItem(PRICE_KEY, JSON.stringify(mergedPrices));
+          priceBook = mergedPrices;
+
+          loadSavedList();
+          renderCost();
+          alert("Đã khôi phục thành công " + Object.keys(data.recipes || {}).length + " công thức!");
+        } catch (err) {
+          alert("Không thể đọc file này. Vui lòng chọn đúng file .json đã xuất trước đó!");
+        }
+      };
+      reader.readAsText(file);
+    };
+    const API_KEY_STORAGE = "gemini_baking_api_key_v1";
+    $("geminiKey").value = localStorage.getItem(API_KEY_STORAGE) || "";
+
+    $("saveKeyBtn").onclick = () => {
+      const k = $("geminiKey").value.trim();
+      localStorage.setItem(API_KEY_STORAGE, k);
+      alert(k ? "Đã lưu API Key vào trình duyệt!" : "Đã xóa API Key!");
+    };
+
+    function appendAiMsg(text, role) {
+      const box = $("aiChatBox");
+      const div = document.createElement("div");
+      div.className = "ai-msg " + role;
+      div.textContent = text;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+      return div;
+    }
+
+    function buildRecipeContext() {
+      const name = $("recipeName").value.trim() || "(Chưa đặt tên)";
+      const servings = Math.max(1, Number($("servings").value) || 1);
+      const total = items.reduce((s, i) => s + i.grams, 0);
+      const lines = items.map(i => {
+        const pct = total > 0 ? ((i.grams / total) * 100).toFixed(1) : "0";
+        const phase = i.phase ? `[Pha ${i.phase}] ` : "";
+        return `- ${phase}${i.name || "(Chưa tên)"}: ${i.grams}g (${pct}%)`;
+      }).join("\n");
+      const notes = $("recipeNotes").value.trim();
+      return `Tên công thức: ${name}\nSố phần: ${servings} (Tổng mẻ: ${total.toFixed(1)}g)\nDanh sách nguyên liệu:\n${lines || "(Trống)"}\nGhi chú quy trình hiện tại:\n${notes || "(Chưa có)"}`;
+    }
+
+    async function askBakingAI() {
+      const apiKey = $("geminiKey").value.trim();
+      const question = $("aiPrompt").value.trim();
+      if (!apiKey) {
+        alert("Bạn hãy lấy mã API Key miễn phí trên Google AI Studio rồi dán vào ô phía trên trước nhé!");
+        return;
+      }
+      if (!question) return;
+
+      appendAiMsg(question, "user");
+      $("aiPrompt").value = "";
+      $("aiSendBtn").disabled = true;
+      const loadingMsg = appendAiMsg("Đang phân tích công thức...", "bot");
+
+      const systemText = "Bạn là chuyên gia làm bánh thủ công tận tâm. Hãy trả lời ngắn gọn, thực tế bằng tiếng Việt dựa trên dữ liệu công thức làm bánh hiện tại của người dùng dưới đây:\n\n" + buildRecipeContext();
+
+      try {
+        const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-goog-api-key": apiKey
+          },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: systemText }] },
+            contents: [{ role: "user", parts: [{ text: question }] }]
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          loadingMsg.textContent = "Lỗi API: " + (data.error?.message || "Kiểm tra lại API Key hoặc kết nối mạng.");
+        } else {
+          const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || "Không nhận được phản hồi từ AI.";
+          loadingMsg.textContent = reply.trim();
+        }
+      } catch (err) {
+        loadingMsg.textContent = "Lỗi kết nối mạng: " + err.message;
+      } finally {
+        $("aiSendBtn").disabled = false;
+      }
+    }
+
+    $("aiSendBtn").onclick = askBakingAI;
+    $("aiPrompt").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") askBakingAI();
+    });
+    const DRAFT_KEY = "ban_nhap_cong_thuc_v1";
+
+    function saveDraft() {
+      const draft = {
+        name: $("recipeName").value,
+        servings: Math.max(1, Number($("servings").value) || 1),
+        notes: $("recipeNotes").value,
+        packagingCost: Number($("packagingCost").value) || 0,
+        overheadPct: Number($("overheadPct").value) || 0,
+        targetMargin: Number($("targetMargin").value) || 30,
+        items
+      };
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+    }
+
+    function restoreDraft() {
+      const raw = localStorage.getItem(DRAFT_KEY);
+      if (!raw) return;
+      try {
+        const d = JSON.parse(raw);
+        $("recipeName").value = d.name || "";
+        $("servings").value = lastServings = d.servings || 1;
+        $("recipeNotes").value = d.notes || "";
+        if (typeof autoResizeNotes === "function") autoResizeNotes();
+        $("packagingCost").value = d.packagingCost || 0;
+        $("overheadPct").value = d.overheadPct ?? 10;
+        $("targetMargin").value = d.targetMargin || 30;
+        items = Array.isArray(d.items) ? d.items : [];
+      } catch (e) {}
+    }
+
+    // Tự động lưu nháp ngay khi gõ tên bánh, ghi chú hoặc chỉnh chi phí Cost
+    ["recipeName", "recipeNotes", "packagingCost", "overheadPct", "targetMargin"].forEach(id => {
+      $(id).addEventListener("input", saveDraft);
+    });
+    const BAKING_TIPS = [
+      "🌡️ Lò đối lưu (quạt gió) thường nóng hơn lò lửa trên/dưới khoảng 15–20°C. Nếu dùng quạt gió, hãy giảm nhiệt đi 15°C so với công thức gốc.",
+      "🥚 Trứng ở nhiệt độ phòng (khoảng 22–25°C) dễ đánh bông và hòa quyện với bơ hơn trứng mới lấy từ tủ lạnh.",
+      "🍞 Thử bột bánh mì đạt chuẩn (Windowpane test): Kéo nhẹ một mẩu bột thành màng mỏng, nếu thấy ánh sáng xuyên qua mà không rách là gluten đã đạt.",
+      "🧈 Bơ nhạt đánh bông đường đạt chuẩn khi bơ chuyển từ vàng đậm sang màu kem nhạt, xốp nhẹ và tăng thể tích.",
+      "🧁 Không mở cửa lò nướng trong 15–20 phút đầu với bánh bông lan hoặc su kem để tránh chênh lệch nhiệt làm bánh xẹp mặt.",
+      "⚖️ 1 quả trứng gà công nghiệp cỡ vừa (cả vỏ ~60g) thường cho khoảng 50g ruột trứng (30g lòng trắng + 20g lòng đỏ).",
+      "🍫 Đun chảy socola cách thủy chỉ nên để nước sôi lăn tăn ở đáy nồi, tránh để hơi nước bay vào làm socola bị vón cục.",
+      "🧂 Một nhúm muối nhỏ (khoảng 0.5–1% tổng bột) giúp vị ngọt của bánh ngọt thanh và dậy mùi bơ sữa rõ hơn.",
+      "❄️ Kem tươi (Whipping cream) và âu đánh nên được làm lạnh trước 15 phút trong ngăn mát để kem nhanh bông đứng và không bị tách nước.",
+      "🥣 Tô đánh lòng trắng trứng phải tuyệt đối sạch, khô và không dính dầu mỡ hay lòng đỏ, nếu không lòng trắng sẽ không thể bông cứng.",
+      "🍋 Thêm vài giọt nước cốt chanh hoặc 1/4 thìa cà phê Cream of Tartar vào lòng trắng trứng giúp bọt khí ổn định và mịn hơn.",
+      "🌾 Bột mì số 8 (Cake flour) ít protein giúp bánh bông lan, cupcake mềm xốp; còn bột mì số 13 (Bread flour) nhiều protein giúp bánh mì dai thớ.",
+      "🔥 Luôn làm nóng lò (preheat) trước khi nướng ít nhất 10–15 phút để nhiệt độ trong khoang lò ổn định ngay khi đưa bánh vào.",
+      "🥢 Xiên một chiếc tăm tre vào giữa tâm bánh nướng: nếu rút ra thấy tăm khô ráo, không dính bột ướt là bánh đã chín tới.",
+      "🍰 Bánh bông lan vừa ra lò nên thả nhẹ khuôn từ độ cao 10cm xuống mặt bàn 1–2 lần rồi úp ngược khuôn ngay để bánh không bị thắt eo.",
+      "🥛 Nếu hết sữa tươi không đường, bạn có thể pha 10g sữa bột nguyên kem với 90ml nước ấm để thay thế cho 100ml sữa tươi.",
+      "🍯 Mật ong và siro đường giúp bánh giữ ẩm lâu hơn đường cát trắng, rất hợp cho bánh quy mềm (soft cookies) và bánh trung thu.",
+      "🌀 Khi trộn bột khô vào hỗn hợp bơ trứng (kỹ thuật Fold), hãy hất nhẹ từ đáy âu lên theo một chiều để tránh làm vỡ bọt khí.",
+      "🌡️ Nhiệt độ nước lý tưởng để kích hoạt men nở (dry yeast) là khoảng 35–38°C (ấm nhẹ như nước tắm em bé); nước quá nóng sẽ làm chết men.",
+      "🍪 Bột bánh quy bơ (Cookies) nên bọc kín để nghỉ trong ngăn mát 30 phút trước khi nướng để bánh giữ được form sắc nét, không bị chảy bè.",
+      "🥧 Đế bánh Tart nên dùng nĩa xăm đều các lỗ nhỏ dưới đáy và nướng sơ (blind bake) với hạt đậu/gạo đè lên để đế giòn và không bị phồng.",
+      "🍌 Chuối dùng làm bánh chuối nướng (Banana Bread) càng chín muồi, vỏ lốm đốm đen thì bánh càng dậy mùi thơm và ngọt tự nhiên.",
+      "☕ Hòa tan bột cacao hoặc bột trà xanh (matcha) với một ít nước ấm/dầu ăn trước khi trộn vào bột giúp màu sắc đều và không bị vón hạt.",
+      "🧊 Sốt caramel nấu xong nếu bị cứng lại khi nguội, bạn chỉ cần hâm nhẹ trên lửa nhỏ kèm 1 thìa nước ấm là sốt sẽ sánh mịn trở lại.",
+      "📦 Chỉ đóng hộp hoặc bọc kín bánh khi bánh đã nguội hoàn toàn trên rack tản nhiệt để tránh hơi nước đọng làm ẩm mốc vỏ bánh.",
+      "💧 Cho bột bánh mì nghỉ tự phân giải (Autolyse — chỉ trộn bột và nước rồi để nghỉ 20–30 phút trước khi thêm men, muối) giúp bột nhanh dẻo mịn và giảm thời gian nhồi.",
+      "🧂 Không đổ muối trực tiếp lên men nở khô trong âu vì muối nồng độ cao sẽ làm yếu hoặc chết men; hãy rắc muối và men ở hai góc đối diện.",
+      "🥖 Xịt một lớp sương nước mỏng lên mặt bánh mì trước khi nướng (hoặc đặt khay nước sôi dưới đáy lò) giúp vỏ bánh nở bung và giòn rụm.",
+      "👉 Kiểm tra bột bánh mì ủ đạt chuẩn: Ấn nhẹ đầu ngón tay vào khối bột — nếu vết lõm đàn hồi chậm và giữ lại khoảng một nửa vết lõm là vừa đẹp để nướng.",
+      "🥐 Khi cán bột ngàn lớp (Croissant/Puff Pastry), nếu thấy bơ bên trong bắt đầu mềm dính, hãy cho ngay khối bột vào ngăn mát 20 phút rồi mới cán tiếp.",
+      "🍮 Làm bánh Flan/Caramel không bị rỗ mặt: Nướng cách thủy ở nhiệt thấp (140–150°C), lọc hỗn hợp trứng sữa qua rây 2 lần và không đánh trứng tạo bọt.",
+      "🧀 Bánh Cheesecake nướng (New York Cheesecake) không bị nứt mặt: Nướng cách thủy và khi bánh chín hãy tắt lò, hé nhẹ cửa lò để bánh nguội từ từ 45 phút.",
+      "🍃 Ngâm lá Gelatin trong nước đá lạnh 5–10 phút cho nở mềm, vắt ráo nước rồi mới đun chảy ấm; tuyệt đối không đun sôi gelatin vì sẽ làm mất khả năng đông.",
+      "🍍 Trái cây tươi giàu enzyme như dứa (thơm), kiwi, đu đủ tươi sẽ phá vỡ liên kết gelatin làm mousse không đông; cần nấu chín sơ trước khi trộn.",
+      "☁️ Trộn Macaron (Macaronage) đạt chuẩn khi bột chảy xuống từ phới thành dải ruy băng liền mạch và vẽ được hình số 8 mà không bị đứt đoạn.",
+      "🌬️ Bánh Macaron sau khi bắt lên khay cần hong khô mặt (resting) đến khi chạm tay vào thấy khô ráo không dính ngón mới đưa vào lò để bánh lên chân đẹp.",
+      "🎂 Cắt cốt bánh bông lan thành từng lớp phẳng mịn: Làm lạnh cốt bánh trong ngăn mát ít nhất 2 tiếng trước khi cắt để bánh cứng cáp, ít vụn.",
+      "💦 Phết một lớp siro đường loãng (hoặc sữa tươi) lên mặt cốt bánh bông lan trước khi trét kem giúp bánh giữ độ ẩm mềm suốt 2–3 ngày.",
+      "🔪 Chà láng bánh kem mịn bóng: Nhúng dao chà láng vào ca nước nóng, lau thật khô bằng khăn sạch rồi miết nhẹ quanh thành bánh.",
+      "🎨 Khi pha màu thực phẩm cho kem tươi hoặc bơ, nên dùng màu dạng gel (đậm đặc) thay vì màu nước để không làm loãng kết cấu kem.",
+      "🥜 Rang chín các loại hạt (hạnh nhân, óc chó, hạt điều) ở 150°C trong 8–10 phút và để nguội hẳn trước khi trộn vào bột để hạt giòn thơm.",
+      "🍋 Khi bào vỏ chanh vàng hoặc cam lấy tinh dầu thơm, chỉ bào lớp vỏ màu bên ngoài, tránh bào trúng phần cùi trắng gây vị đắng.",
+      "🧁 Đổ bột bánh Cupcake/Muffin chỉ nên rót đầy khoảng 2/3 khuôn giấy để bánh có không gian nở vồng đẹp mà không bị tràn mép.",
+      "🫧 Bánh Chiffon không chống dính thành khuôn: Để khuôn khô ráo tự nhiên (không thoa bơ hay lót giấy nến ở thành) để bột bám thành leo lên cao.",
+      "⚡ Đánh kem tươi (Whipping cream) lỡ tay bị hơi tách nước lợn cợn: Hãy đổ thêm 1–2 thìa kem tươi lỏng lạnh vào và dùng phới lồng khuấy nhẹ bằng tay để cứu kem.",
+      "🍪 Muốn bánh quy (Cookies) có mặt rạn đẹp và giòn tan, hãy dùng đường cát trắng; muốn bánh mềm dẻo bên trong, hãy tăng tỉ lệ đường nâu.",
+      "🌿 Bột nở (Baking powder) và muối nở (Baking soda) để lâu dễ mất tác dụng; thử bằng cách nhỏ vài giọt giấm/nước ấm, nếu sủi bọt mạnh là còn dùng tốt.",
+      "⚖️ Luôn cân nguyên liệu lỏng (nước, sữa, dầu ăn) bằng cân tiểu ly theo gam thay vì đong bằng ca vạch chia để đạt độ chính xác cao nhất.",
+      "🔥 Đặt nhiệt kế lò ở chính giữa khoang lò vì nút vặn nhiệt độ bên ngoài của nhiều lò nướng gia đình thường chênh lệch thực tế 10–25°C.",
+      "🥞 Hỗn hợp bột bánh kếp (Pancake) hay bánh xèo ngọt nên để nghỉ 15–20 phút trước khi rán giúp hạt bột ngậm đủ nước, bánh mềm mịn hơn.",
+      "🍓 Rửa dâu tây trang trí bánh xong phải thấm khô từng quả bằng khăn giấy, nếu còn đọng nước dâu sẽ làm chảy kem và nhanh hỏng bánh.",
+      "🥧 Nhân táo hoặc nhân trái cây làm bánh Pie nên sên sơ với đường và một ít bột bắp để hút bớt nước tiết ra, giúp đế bánh không bị ướt nhũn.",
+      "🧊 Bơ làm bánh quy hoặc đế Tart kiểu cắt bơ (Rub-in) phải thật lạnh (cắt hạt lựu để ngăn mát) để khi nướng bơ tan tạo các túi khí giòn xốp.",
+      "🍩 Dầu chiên bánh Donut hay bánh tiêu lý tưởng ở mức 170–175°C; dầu nguội quá bánh sẽ ngấm dầu, còn nóng quá vỏ cháy mà ruột sống.",
+      "🥖 Rạch mặt bánh mì (Scoring) bằng lưỡi lam sắc nghiêng góc 30–45 độ dứt khoát giúp đường rạch nở bung tạo tai bánh đẹp mắt.",
+      "🍫 Làm Ganache socola bóng mượt: Đổ kem tươi nóng (vừa sôi lăn tăn) lên socola băm nhỏ, đậy nắp ủ 3 phút rồi mới khuấy nhẹ từ tâm ra ngoài.",
+      "🧁 Kem bơ (Buttercream) bị rỗ bọt khí sau khi đánh máy: Dùng phới dẹt miết mạnh kem vào thành âu trong 1–2 phút để ép hết bọt khí ra ngoài.",
+      "🌾 Có thể tự chế bột mì số 8 (Cake flour) tại nhà bằng cách lấy 100g bột mì đa dụng, bớt ra 12g và thay vào đúng 12g bột bắp (tinh bột ngô), rây đều 3 lần.",
+      "🥮 Bánh trung thu nướng xong cần để nghỉ ở nhiệt độ phòng trong hộp kín 1–2 ngày để dầu từ nhân tươm ra giúp vỏ bánh xuống dầu mềm bóng.",
+      "🧼 Rửa dụng cụ dính bơ kem hoặc bột mì bằng nước lạnh trước để trôi hết bột dẻo, sau đó mới rửa lại bằng nước ấm và nước rửa chén sẽ sạch rất nhanh."
+    ];
+    let lastTipIdx = -1;
+    let tipTimer;
+    let dotTimer;
+    let isTipReady = true;
+
+    function hideTipBar() {
+      $("bakingTipBar").classList.remove("show");
+      // Đợi thêm 5 giây sau khi thu về mới bật lại chấm đỏ và mở khóa bấm tiếp
+      clearTimeout(dotTimer);
+      dotTimer = setTimeout(() => {
+        if ($("tipDot")) $("tipDot").classList.remove("read");
+        if ($("tipDotPulse")) $("tipDotPulse").classList.remove("read");
+        isTipReady = true;
+        if ($("chefHatBtn")) $("chefHatBtn").style.cursor = "pointer";
+      }, 5000);
+    }
+
+    if ($("chefHatBtn")) {
+      $("chefHatBtn").onclick = () => {
+        // Nếu chưa hiện chấm đỏ trở lại thì bỏ qua không cho bấm tiếp
+        if (!isTipReady) return;
+
+        isTipReady = false;
+        $("chefHatBtn").style.cursor = "default";
+        clearTimeout(tipTimer);
+        clearTimeout(dotTimer);
+
+        if ($("tipDot")) $("tipDot").classList.add("read");
+        if ($("tipDotPulse")) $("tipDotPulse").classList.add("read");
+
+        let idx;
+        do {
+          idx = Math.floor(Math.random() * BAKING_TIPS.length);
+        } while (idx === lastTipIdx && BAKING_TIPS.length > 1);
+        lastTipIdx = idx;
+
+        const bar = $("bakingTipBar");
+        $("bakingTipText").innerHTML = "<strong>💡 Mẹo bếp bánh:</strong> " + BAKING_TIPS[idx];
+        bar.classList.add("show");
+
+        // Sau 5 giây tự động mờ dần và thu về
+        tipTimer = setTimeout(hideTipBar, 5000);
+      };
+    }
+
+    if ($("closeTipBtn")) {
+      $("closeTipBtn").onclick = () => {
+        clearTimeout(tipTimer);
+        hideTipBar();
+      };
+    }
+
+    const KITCHEN_STATES = [
+      { text: "Đang hoạt động trong bếp", color: "#31a24c", textCol: "#256031" },
+      { text: "Đang canh lò nướng", color: "#e67e22", textCol: "#8c4a27" },
+      { text: "Đang nghỉ tay thưởng trà", color: "#95a5a6", textCol: "#566573" }
+    ];
+    let stateIdx = 0;
+
+    if ($("kitchenStatus")) {
+      $("kitchenStatus").onclick = () => {
+        stateIdx = (stateIdx + 1) % KITCHEN_STATES.length;
+        const st = KITCHEN_STATES[stateIdx];
+        $("statusText").textContent = st.text;
+        $("statusDot").style.background = st.color;
+        $("statusDot").style.boxShadow = "0 0 5px " + st.color;
+        $("kitchenStatus").style.color = st.textCol;
+      };
+    }
+
+    restoreDraft();
+    loadSavedList();
+    render();
+  </script>
+</body>
+</html>
